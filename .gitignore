@@ -31,3 +31,6 @@ data/
 *.sqlite-*
 *.db
 *.db-*
+
+# Personal Claude Code notes (server access info)
+CLAUDE.local.md
