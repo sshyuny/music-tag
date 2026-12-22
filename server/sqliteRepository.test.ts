@@ -127,3 +127,13 @@ it('refuses a newer schema without overwriting it', () => {
   expect(() => new SqliteSongRepository(db)).toThrow(/schema|스키마/i)
   expect(db.prepare('PRAGMA user_version').get()).toMatchObject({ user_version: 99 })
 })
+
+it('reuses a tag whose name differs only by decomposition or invisible characters', async () => {
+  const tag = await repo.createTag('가을')
+  expect((await repo.createTag('가을'.normalize('NFD'))).id).toBe(tag.id)
+  expect((await repo.createTag('가\u200b을')).id).toBe(tag.id)
+  const other = await repo.createTag('겨울')
+  await expect(repo.renameTag(other.id, '가을\ufeff'.normalize('NFD'))).rejects.toThrow(DuplicateTagNameError)
+  await expect(repo.createTag('\u200b')).rejects.toThrow(InvalidNameError)
+  expect(await repo.listTags()).toHaveLength(2)
+})
