@@ -10,7 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "dev:server": "tsx watch server/main.ts",
-    "start:server": "tsx server/main.ts"
+    "start:server": "tsx server/main.ts",
+    "backup": "tsx server/backupMain.ts"
   },
   "dependencies": {
     "dexie": "^4.4.6",

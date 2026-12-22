@@ -19,6 +19,7 @@ Node.js + Fastify + SQLite 서버 DB 전환을 구현했다. 화면은 기본 �
 - Node 26 (`.nvmrc`). 셸이 다른 버전을 잡으면 `export PATH=$HOME/.nvm/versions/node/v26.12.1/bin:$PATH`
 - 터미널 두 개에서 `npm run dev:server`(API, 기본 3001)와 `npm run dev`(프런트엔드)를 각각 실행한다. Vite가 `/api`를 전달한다.
 - `npm run start:server`: 변경 감시 없이 API 실행. `npm test` / `npm run lint` / `npm run build`.
+- `npm run backup`: DB를 `data/backups`(`MUSIC_TAG_BACKUP_DIR`로 변경)에 백업하고 최근 30개를 남긴다.
 - DB 기본 경로는 `data/music-tag.sqlite`. `MUSIC_TAG_DB_PATH`로 변경한다. `MUSIC_TAG_API_PORT`를 바꾸면 API와 Vite에 같은 값을 지정한다.
 - 마치기 전에 test·lint·build 모두 통과시킨다.
 
