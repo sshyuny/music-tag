@@ -16,6 +16,10 @@ const renderScreen = async (seed?: (repo: SongRepository) => Promise<void>) => {
   return repo
 }
 
+// 삭제 확인은 첫 클릭에서 시간이 지나야 받으므로 시계만 가짜로 쓴다.
+beforeEach(() => { vi.useFakeTimers({ toFake: ['performance'] }) })
+afterEach(() => { vi.useRealTimers() })
+
 const tagRow = (name: string) => screen.findByRole('row', { name: new RegExp(`태그 ${name}`) })
 
 it('creates group and assigns tag to it', async () => {
@@ -94,6 +98,7 @@ it('deleting group keeps tags as ungrouped, after second click', async () => {
 
   await userEvent.click(within(groupRow).getByRole('button', { name: '삭제' }))
   expect(await repo.listGroups()).toHaveLength(1)
+  vi.advanceTimersByTime(500)
   await userEvent.click(within(groupRow).getByRole('button', { name: '정말 삭제' }))
 
   await waitFor(async () => expect(await repo.listGroups()).toEqual([]))
@@ -106,6 +111,7 @@ it('delete tag requires second click', async () => {
 
   await userEvent.click(within(row).getByRole('button', { name: '삭제' }))
   expect(await repo.listTags()).toHaveLength(1)
+  vi.advanceTimersByTime(500)
   await userEvent.click(within(row).getByRole('button', { name: '정말 삭제' }))
 
   await waitFor(async () => expect(await repo.listTags()).toEqual([]))
